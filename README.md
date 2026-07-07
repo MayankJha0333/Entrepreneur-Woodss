@@ -4,6 +4,10 @@ A startup-news publication built with Next.js and TypeScript. Readers get an ani
 
 This is a rewrite of the earlier version of this project, which was split across three apps (a React reader site, a React admin, and an Express API).
 
+## Demo
+
+A full walkthrough of every feature — reader pages, animations, search, admin login, dashboard, post editor, RSS import and subscribers — is in [`demo/entrepreneur-woods-demo.mp4`](demo/entrepreneur-woods-demo.mp4) (about 3 minutes, 1440p).
+
 ## Features
 
 **Reader side**
@@ -17,8 +21,8 @@ This is a rewrite of the earlier version of this project, which was split across
 
 - Email/password login. Passwords are bcrypt-hashed; sessions use a JWT in an httpOnly cookie.
 - Dashboard with post/view/subscriber totals, a posts-by-topic chart and recent activity.
-- Post editor with a formatting toolbar, a raw-HTML mode, cover image preview, topic tags and a featured toggle. Posts can be created, edited and deleted (with confirmation).
-- RSS import: pulls from INC42 and IndianStartupNews by default, or any custom feed. Duplicate titles are skipped, link tags are stripped, and the first image in each item becomes the cover.
+- Post editor with a formatting toolbar, a raw-HTML mode, cover image preview, topic tags and a featured toggle. Posts can be created, edited and deleted (with confirmation), with search and windowed pagination over the full archive.
+- RSS import from ten startup publications — INC42, IndianStartupNews, YourStory, ET Startups, TechCrunch, VentureBeat, Sifted, EU-Startups, TechStartups and The Startup Magazine — plus any custom feed. Duplicate titles are skipped, link tags are stripped, and covers come from the article image, feed media tags, or the page's og:image when the feed carries none.
 - Newsletter subscriber list.
 
 ## Stack
