@@ -1,4 +1,8 @@
-# Blog Application
+# Entrepreneur Woods
+
+The current version of this project lives in [`entrepreneur-woods-next/`](./entrepreneur-woods-next/) — a single Next.js app that replaces the three folders below (`User-Side`, `Admin-Side`, `Server`), which are the original MERN implementation kept for reference.
+
+# Blog Application (legacy MERN)
 
 This project is a feature-rich blog application built using the MERN stack (MongoDB, Express.js, ReactJS, Node.js) along with Redux for state management. The application not only supports creating, editing, and managing blog posts but also fetches and displays content from other websites using RSS feeds.
 

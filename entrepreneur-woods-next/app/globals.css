@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+@theme {
+  /* Entrepreneur Woods palette — forest editorial */
+  --color-forest-950: #0b1510;
+  --color-forest-900: #11221a;
+  --color-forest-800: #1a3427;
+  --color-forest-700: #235238;
+  --color-leaf-500: #2fa36b;
+  --color-leaf-400: #4cc98c;
+  --color-leaf-300: #8fdcb6;
+  --color-paper: #f7f4ec;
+  --color-sand: #ece6d6;
+  --color-sand-dark: #ddd5bf;
+  --color-bark: #4a4234;
+  --color-amber-glow: #e8a33d;
+  --color-ember: #d9542b;
+
+  --font-display: var(--font-fraunces), "Georgia", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(11 21 16 / 0.06), 0 8px 24px -12px rgb(11 21 16 / 0.18);
+  --shadow-card-hover: 0 2px 4px rgb(11 21 16 / 0.08), 0 18px 40px -16px rgb(11 21 16 / 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-forest-950);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-leaf-400);
+  color: var(--color-forest-950);
+}
+
+/* Thin editorial scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-paper);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-sand-dark);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-forest-700);
+}
+
+/* Kicker label */
+.kicker {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Editorial section rule */
+.section-rule {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.section-rule::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(to right, var(--color-forest-950), transparent);
+  opacity: 0.25;
+}
+
+.article-body {
+  font-size: 1.125rem;
+  line-height: 1.85;
+  color: #2a3630;
+}
+.article-body p {
+  margin: 1.4em 0;
+}
+.article-body h2 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--color-forest-950);
+  margin: 1.8em 0 0.6em;
+  line-height: 1.25;
+}
+.article-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-forest-950);
+  margin: 1.6em 0 0.5em;
+}
+.article-body blockquote {
+  margin: 2em 0;
+  padding: 1.25em 1.5em;
+  border-left: 3px solid var(--color-leaf-500);
+  background: var(--color-sand);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--color-forest-900);
+  border-radius: 0 0.75rem 0.75rem 0;
+}
+.article-body ul,
+.article-body ol {
+  margin: 1.4em 0;
+  padding-left: 1.4em;
+}
+.article-body ul {
+  list-style: none;
+}
+.article-body ul li {
+  position: relative;
+  margin: 0.7em 0;
+  padding-left: 0.4em;
+}
+.article-body ul li::before {
+  content: "";
+  position: absolute;
+  left: -1em;
+  top: 0.72em;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--color-leaf-500);
+}
+.article-body img {
+  border-radius: 1rem;
+  margin: 2em auto;
+  max-width: 100%;
+  height: auto;
+  box-shadow: var(--shadow-card);
+}
+.article-body a {
+  color: var(--color-forest-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.article-body strong {
+  color: var(--color-forest-950);
+}
+.article-body figure figcaption {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #6b7268;
+  margin-top: -1.2em;
+}
+
+/* Image hover zoom frame */
+.zoom-frame {
+  overflow: hidden;
+}
+.zoom-frame img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.zoom-frame:hover img {
+  transform: scale(1.06);
+}
+
+/* Underline-on-hover for titles */
+.title-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 2px;
+  background-repeat: no-repeat;
+  background-position: 0 96%;
+  transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.title-link:hover,
+a:hover .title-link {
+  background-size: 100% 2px;
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--color-sand) 25%, #f2eee2 37%, var(--color-sand) 63%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 0.5rem;
+}
+
+/* Grain texture for dark hero */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
