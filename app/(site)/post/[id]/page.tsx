@@ -2,8 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import DOMPurify from "isomorphic-dompurify";
 import { getPostById, getRelatedPosts } from "@/lib/data";
+import { cleanHtml } from "@/lib/sanitize";
 import { formatDate, readingTime, compactNumber, stripHtml } from "@/lib/format";
 import PostCard, { CategoryChip } from "@/components/PostCard";
 import ReadingProgress from "@/components/ReadingProgress";
@@ -36,7 +36,7 @@ export default async function PostPage({ params }: Params) {
   if (!post) notFound();
 
   const related = await getRelatedPosts(post);
-  const cleanHtml = DOMPurify.sanitize(post.content || "");
+  const sanitized = cleanHtml(post.content || "");
   const mins = readingTime(post.content);
 
   return (
@@ -103,7 +103,7 @@ export default async function PostPage({ params }: Params) {
             {post.contentSnippet}
           </p>
         )}
-        <div className="article-body" dangerouslySetInnerHTML={{ __html: cleanHtml }} />
+        <div className="article-body" dangerouslySetInnerHTML={{ __html: sanitized }} />
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-ink-950/10 pt-8">
           <ShareButtons title={post.title} />

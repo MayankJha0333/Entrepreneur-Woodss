@@ -8,6 +8,24 @@ This is a rewrite of the earlier version of this project, which was split across
 
 A full walkthrough of every feature — reader pages, animations, search, admin login, dashboard, post editor, RSS import and subscribers — is in [`demo/entrepreneur-woods-demo.mp4`](demo/entrepreneur-woods-demo.mp4) (about 3 minutes, 1440p).
 
+## Screenshots
+
+**Reader**
+
+| Home — hero | Home — latest grid |
+| :---: | :---: |
+| ![Home hero](docs/screenshots/home-hero.png) | ![Home latest grid](docs/screenshots/home-grid.png) |
+
+| Topic page | Search |
+| :---: | :---: |
+| ![Topic page](docs/screenshots/category.png) | ![As-you-type search](docs/screenshots/search.png) |
+
+**Admin**
+
+| Dashboard | Post editor | RSS import |
+| :---: | :---: | :---: |
+| ![Admin dashboard](docs/screenshots/admin-dashboard.png) | ![Post editor](docs/screenshots/admin-editor.png) | ![RSS import](docs/screenshots/admin-rss.png) |
+
 ## Features
 
 **Reader side**
